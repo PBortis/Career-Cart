@@ -1,0 +1,15 @@
+{
+  "name": "career-cart-posting-analysis",
+  "version": "0.1.0",
+  "description": "Career Cart posting analysis: paste a job link, extract and rank keywords with AI, and show the gap against a resume.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "eval": "node --env-file=.env eval/run-eval.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  }
+}

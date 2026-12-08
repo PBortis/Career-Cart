@@ -1,0 +1,26 @@
+ALEX RIVERA
+Chicago, IL | alex.rivera@example.edu | (555) 010-2233
+
+EDUCATION
+University of Chicago, B.A. in Economics, expected June 2027
+GPA: 3.7/4.0
+Relevant coursework: Corporate Finance, Financial Accounting, Econometrics, Data Structures
+
+EXPERIENCE
+Summer Analyst, Private Equity Internship, Lakeview Growth Partners, Chicago, IL (June-Aug 2026)
+• Built three-statement financial models and LBO analyses for two middle-market software targets
+• Ran comparable company analysis in Capital IQ and summarized results in PowerPoint for the deal team
+• Supported due diligence by reviewing customer contracts and churn data
+
+Research Assistant, Department of Economics (Sept 2025-present)
+• Cleaned and merged survey datasets with Python (pandas) and SQL
+• Produced regression tables and charts for a working paper on housing prices
+
+PROJECTS
+Student Investment Fund, Analyst (2024-present)
+• Pitched two technology stocks using DCF valuation; one was added to the $150K portfolio
+• Wrote an Excel VBA macro that refreshes weekly portfolio returns
+
+SKILLS
+Excel (advanced), PowerPoint, Python, SQL, Git, Tableau, Bloomberg Terminal
+Languages: Spanish (fluent)

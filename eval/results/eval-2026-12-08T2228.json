@@ -1,0 +1,53 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "runsPerCase": 3,
+  "report": [
+    {
+      "case": "posting-finance-analyst",
+      "runs": 3,
+      "errors": 0,
+      "failures": [
+        "run 2: required item missing /bachelor|degree/i",
+        "unstable: a required item appeared in some runs and not others"
+      ],
+      "keywords": 15,
+      "groundedPct": 100,
+      "ungrounded": [],
+      "stable": false,
+      "avgMs": 3700,
+      "pass": false
+    },
+    {
+      "case": "posting-software-engineer",
+      "runs": 3,
+      "errors": 1,
+      "failures": [],
+      "keywords": 17,
+      "groundedPct": 100,
+      "ungrounded": [],
+      "stable": true,
+      "avgMs": 8286,
+      "pass": false
+    },
+    {
+      "case": "posting-no-distinction",
+      "runs": 3,
+      "errors": 0,
+      "failures": [],
+      "keywords": 7,
+      "groundedPct": 100,
+      "ungrounded": [],
+      "stable": true,
+      "avgMs": 5574,
+      "pass": true
+    },
+    {
+      "case": "not-a-posting",
+      "runs": 3,
+      "errors": 0,
+      "failures": [],
+      "nonPostingHandled": true,
+      "pass": true
+    }
+  ]
+}

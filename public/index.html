@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Career Cart · Posting analysis</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Intro: the cart rips apart and a page rises out, then fades into the app -->
+  <div id="intro" aria-hidden="true" title="Click to skip">
+    <p class="intro-word top">Career</p>
+    <svg viewBox="0 0 240 220" class="intro-art">
+      <defs>
+        <g id="cart">
+          <path d="M14 44 H46 L58 62" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          <polygon points="52,60 214,60 196,132 72,132" fill="#4a7dff" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" />
+          <g stroke="#cfe0ff" stroke-width="4" stroke-linecap="round">
+            <line x1="92" y1="62" x2="100" y2="130" /><line x1="132" y1="62" x2="134" y2="130" /><line x1="172" y1="62" x2="166" y2="130" />
+            <line x1="60" y1="96" x2="204" y2="96" />
+          </g>
+          <path d="M72 132 L80 156 H190" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="94" cy="176" r="13" fill="#0b1f4d" stroke="#ffffff" stroke-width="6" />
+          <circle cx="178" cy="176" r="13" fill="#0b1f4d" stroke="#ffffff" stroke-width="6" />
+        </g>
+        <clipPath id="clip-left"><polygon points="0,0 134,0 124,40 140,70 122,100 138,130 124,160 136,220 0,220" /></clipPath>
+        <clipPath id="clip-right"><polygon points="134,0 240,0 240,220 136,220 124,160 138,130 122,100 140,70 124,40" /></clipPath>
+      </defs>
+
+      <!-- the page that comes out of the tear -->
+      <g class="intro-page"><g transform="translate(-15 0)">
+        <rect x="92" y="30" width="86" height="112" rx="6" fill="#ffffff" />
+        <polygon points="160,30 178,48 160,48" fill="#cfe0ff" />
+        <rect x="104" y="50" width="44" height="7" rx="3" fill="#1f4fd1" />
+        <g fill="#cfe0ff"><rect x="104" y="66" width="62" height="5" rx="2.5" /><rect x="104" y="78" width="56" height="5" rx="2.5" />
+          <rect x="104" y="90" width="62" height="5" rx="2.5" /><rect x="104" y="102" width="40" height="5" rx="2.5" /><rect x="104" y="114" width="58" height="5" rx="2.5" /></g>
+      </g></g>
+
+      <g class="intro-half left"><use href="#cart" clip-path="url(#clip-left)" /></g>
+      <g class="intro-half right"><use href="#cart" clip-path="url(#clip-right)" /></g>
+
+      <!-- torn bits -->
+      <g class="intro-bits" fill="#cfe0ff">
+        <polygon class="bit b1" points="130,70 140,64 136,78" /><polygon class="bit b2" points="128,104 138,100 134,112" />
+        <polygon class="bit b3" points="126,40 134,34 132,48" /><polygon class="bit b4" points="132,132 142,128 138,140" />
+      </g>
+    </svg>
+    <p class="intro-word bottom">Cart</p>
+  </div>
+
+  <header>
+    <h1>
+      <svg class="logo-cart" viewBox="0 0 240 200" aria-hidden="true">
+        <path d="M14 44 H46 L58 62" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+        <polygon points="52,60 214,60 196,132 72,132" fill="#9cc0ff" stroke="#ffffff" stroke-width="11" stroke-linejoin="round" />
+        <path d="M72 132 L80 156 H190" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="94" cy="176" r="13" fill="#ffffff" />
+        <circle cx="178" cy="176" r="13" fill="#ffffff" />
+      </svg>
+      Career Cart <span>Posting analysis</span>
+    </h1>
+    <p>Paste a job link. See which skills the posting screens for, and which ones your resume is missing.</p>
+  </header>
+
+  <nav class="stepper" aria-label="Steps">
+    <button class="step" data-step="1"><i>1</i><span>Your resume</span></button>
+    <span class="bar"></span>
+    <button class="step" data-step="2"><i>2</i><span>Job posting</span></button>
+    <span class="bar"></span>
+    <button class="step" data-step="3"><i>3</i><span>Keywords</span></button>
+  </nav>
+
+  <main>
+    <!-- Step 1 -->
+    <section class="panel" id="step-1">
+      <div class="card">
+        <h2>1. Your resume</h2>
+        <p class="hint">Paste your resume as text. (Upload and parsing are handled in the tailoring area; this is a stand-in.)
+          <button class="link" id="sample-resume">Use sample resume</button></p>
+        <textarea id="resume" rows="14" placeholder="Paste your resume text here"></textarea>
+        <div class="actions end">
+          <span id="resume-note" class="hint"></span>
+          <button class="primary" id="to-step-2">Next: job posting</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="panel" id="step-2" hidden>
+      <div class="card">
+        <h2>2. The job posting</h2>
+        <form id="url-form">
+          <input id="url" type="text" placeholder="https://company.com/careers/job-123" autocomplete="off" />
+          <button type="submit" id="fetch-btn">Get posting</button>
+        </form>
+        <div id="fetch-msg" class="msg" hidden></div>
+        <p class="hint">Or paste the description directly. Samples:
+          <button class="link sample" data-file="posting-finance-analyst">IB analyst</button> ·
+          <button class="link sample" data-file="posting-software-engineer">SWE new grad</button> ·
+          <button class="link sample" data-file="posting-no-distinction">Data analyst</button> ·
+          <button class="link sample" data-file="not-a-posting">Not a posting</button>
+        </p>
+        <label for="posting">Confirm the posting text</label>
+        <textarea id="posting" rows="14" placeholder="Job description text appears here. Check it before analyzing."></textarea>
+        <div class="actions spread">
+          <button id="back-to-1">Back</button>
+          <span id="confirm-note" class="hint"></span>
+          <button id="analyze-btn" class="primary" disabled>Find keywords</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="panel" id="step-3" hidden>
+      <div class="results" id="results">
+        <div class="card empty" id="empty-state">
+          <h2>No keywords yet</h2>
+          <p>Add a job posting in step 2, then press <strong>Find keywords</strong>.</p>
+        </div>
+
+        <div class="card" id="progress" hidden>
+          <h2>Analyzing…</h2>
+          <ol id="steps"></ol>
+          <p id="slow-msg" class="msg warn" hidden>This is taking longer than usual (over 15 seconds). You can keep waiting or cancel; your inputs are kept.</p>
+          <button id="cancel-btn">Cancel</button>
+        </div>
+
+        <div class="card msg error" id="unavailable" hidden></div>
+
+        <div id="output" hidden>
+          <div class="card summary" id="summary"></div>
+          <div class="card" id="required-card"><h2>Required</h2><ul id="required" class="kw-list"></ul></div>
+          <div class="card" id="preferred-card"><h2>Preferred</h2><ul id="preferred" class="kw-list"></ul></div>
+          <details class="card" id="dismissed-card">
+            <summary>Dismissed (<span id="dismissed-count">0</span>)</summary>
+            <ul id="dismissed" class="kw-list"></ul>
+          </details>
+          <div class="card" id="gap-card">
+            <h2>Job gap list</h2>
+            <p class="hint">Take this list to your resume. Only add what you can truthfully claim.</p>
+            <pre id="missing-list"></pre>
+            <button id="copy-missing">Copy missing list</button>
+          </div>
+        </div>
+
+        <div class="actions spread">
+          <button id="back-to-2">Back to posting</button>
+          <button id="start-over">Analyze another posting</button>
+        </div>
+      </div>
+
+      <aside class="source card" id="source-panel" hidden>
+        <h2>Source in posting <button class="link" id="close-source">close</button></h2>
+        <p class="hint" id="source-note"></p>
+        <div id="source-text"></div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
