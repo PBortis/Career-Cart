@@ -1,0 +1,54 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "runsPerCase": 3,
+  "report": [
+    {
+      "case": "posting-finance-analyst",
+      "runs": 3,
+      "errors": 0,
+      "failures": [],
+      "keywords": 13,
+      "groundedPct": 100,
+      "ungrounded": [],
+      "stable": true,
+      "avgMs": 3833,
+      "pass": true
+    },
+    {
+      "case": "posting-software-engineer",
+      "runs": 3,
+      "errors": 0,
+      "failures": [],
+      "keywords": 18,
+      "groundedPct": 100,
+      "ungrounded": [],
+      "stable": true,
+      "avgMs": 3758,
+      "pass": true
+    },
+    {
+      "case": "posting-no-distinction",
+      "runs": 3,
+      "errors": 0,
+      "failures": [
+        "run 3: required item missing /tableau/i",
+        "run 3: expected \"Preferred: none listed\"",
+        "unstable: a required item appeared in some runs and not others"
+      ],
+      "keywords": 8,
+      "groundedPct": 100,
+      "ungrounded": [],
+      "stable": false,
+      "avgMs": 3167,
+      "pass": false
+    },
+    {
+      "case": "not-a-posting",
+      "runs": 3,
+      "errors": 0,
+      "failures": [],
+      "nonPostingHandled": true,
+      "pass": true
+    }
+  ]
+}

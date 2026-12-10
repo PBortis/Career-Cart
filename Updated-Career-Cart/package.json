@@ -1,0 +1,20 @@
+{
+  "name": "career-cart",
+  "version": "0.2.0",
+  "description": "Career Cart: paste a job link, see the keyword gap against your resume, get a tailored resume and cover letter with every change sourced and flagged, review, approve and export. Includes career office tools.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "demo": "node -e \"process.env.AI_MOCK='1';import('./server.js')\"",
+    "eval": "node --env-file=.env eval/run-eval.js",
+    "test": "node --test test/*.test.js",
+    "eval:tailor": "node --env-file=.env eval/run-tailor-eval.js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "unpdf": "^1.4.0"
+  }
+}

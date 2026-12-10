@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Career Cart</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Intro: the cart rips apart and a page rises out, then fades into the app -->
+  <div id="intro" aria-hidden="true" title="Click to skip">
+    <p class="intro-word top">Career</p>
+    <svg viewBox="0 0 240 220" class="intro-art">
+      <defs>
+        <g id="cart">
+          <path d="M14 44 H46 L58 62" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          <polygon points="52,60 214,60 196,132 72,132" fill="#4a7dff" stroke="#ffffff" stroke-width="7" stroke-linejoin="round" />
+          <g stroke="#cfe0ff" stroke-width="4" stroke-linecap="round">
+            <line x1="92" y1="62" x2="100" y2="130" /><line x1="132" y1="62" x2="134" y2="130" /><line x1="172" y1="62" x2="166" y2="130" />
+            <line x1="60" y1="96" x2="204" y2="96" />
+          </g>
+          <path d="M72 132 L80 156 H190" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="94" cy="176" r="13" fill="#0b1f4d" stroke="#ffffff" stroke-width="6" />
+          <circle cx="178" cy="176" r="13" fill="#0b1f4d" stroke="#ffffff" stroke-width="6" />
+        </g>
+        <clipPath id="clip-left"><polygon points="0,0 134,0 124,40 140,70 122,100 138,130 124,160 136,220 0,220" /></clipPath>
+        <clipPath id="clip-right"><polygon points="134,0 240,0 240,220 136,220 124,160 138,130 122,100 140,70 124,40" /></clipPath>
+      </defs>
+
+      <!-- the page that comes out of the tear -->
+      <g class="intro-page"><g transform="translate(-15 0)">
+        <rect x="92" y="30" width="86" height="112" rx="6" fill="#ffffff" />
+        <polygon points="160,30 178,48 160,48" fill="#cfe0ff" />
+        <rect x="104" y="50" width="44" height="7" rx="3" fill="#1f4fd1" />
+        <g fill="#cfe0ff"><rect x="104" y="66" width="62" height="5" rx="2.5" /><rect x="104" y="78" width="56" height="5" rx="2.5" />
+          <rect x="104" y="90" width="62" height="5" rx="2.5" /><rect x="104" y="102" width="40" height="5" rx="2.5" /><rect x="104" y="114" width="58" height="5" rx="2.5" /></g>
+      </g></g>
+
+      <g class="intro-half left"><use href="#cart" clip-path="url(#clip-left)" /></g>
+      <g class="intro-half right"><use href="#cart" clip-path="url(#clip-right)" /></g>
+
+      <!-- torn bits -->
+      <g class="intro-bits" fill="#cfe0ff">
+        <polygon class="bit b1" points="130,70 140,64 136,78" /><polygon class="bit b2" points="128,104 138,100 134,112" />
+        <polygon class="bit b3" points="126,40 134,34 132,48" /><polygon class="bit b4" points="132,132 142,128 138,140" />
+      </g>
+    </svg>
+    <p class="intro-word bottom">Cart</p>
+  </div>
+
+  <header>
+    <h1>
+      <svg class="logo-cart" viewBox="0 0 240 200" aria-hidden="true">
+        <path d="M14 44 H46 L58 62" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+        <polygon points="52,60 214,60 196,132 72,132" fill="#9cc0ff" stroke="#ffffff" stroke-width="11" stroke-linejoin="round" />
+        <path d="M72 132 L80 156 H190" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="94" cy="176" r="13" fill="#ffffff" />
+        <circle cx="178" cy="176" r="13" fill="#ffffff" />
+      </svg>
+      Career Cart <span>Tailor honestly</span>
+    </h1>
+    <p>Paste a job link. See what the posting screens for, get a tailored résumé and cover letter, and check every change against your original before you send it.</p>
+  </header>
+
+  <nav class="stepper" aria-label="Steps">
+    <button class="step" data-step="1"><i>1</i><span>Résumé</span></button>
+    <span class="bar"></span>
+    <button class="step" data-step="2"><i>2</i><span>Job posting</span></button>
+    <span class="bar"></span>
+    <button class="step" data-step="3"><i>3</i><span>Keywords</span></button>
+    <span class="bar"></span>
+    <button class="step" data-step="4"><i>4</i><span>Tailor</span></button>
+    <span class="bar"></span>
+    <button class="step" data-step="5"><i>5</i><span>Review</span></button>
+    <span class="bar"></span>
+    <button class="step" data-step="6"><i>6</i><span>Export</span></button>
+  </nav>
+
+  <main>
+    <div class="panel"><div id="banner" class="msg warn" hidden></div></div>
+
+    <!-- Step 1: résumé upload (T4) and privacy (T3) -->
+    <section class="panel" id="step-1">
+      <div class="card" id="saved-card" hidden>
+        <h2>1. Your saved résumé</h2>
+        <div id="saved-summary"></div>
+        <div class="actions spread">
+          <button id="replace-resume">Replace résumé</button>
+          <button class="primary" id="to-step-2">Next: job posting</button>
+        </div>
+      </div>
+
+      <div class="card" id="upload-card">
+        <h2>1. Your résumé</h2>
+        <p class="hint">Upload the résumé you already send out. Nothing is rewritten yet: first you confirm how we read it.</p>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden />
+          <strong>Choose a PDF or Word file</strong>
+          <span>or drop it here (under 10 MB)</span>
+        </label>
+        <div id="upload-msg" class="msg" hidden></div>
+        <label for="resume">Or paste your résumé or experience as text
+          <button class="link" id="sample-resume" type="button">Use sample résumé</button></label>
+        <textarea id="resume" rows="9" placeholder="Paste your résumé text here"></textarea>
+        <div class="actions end">
+          <span id="resume-note" class="hint"></span>
+          <button id="cancel-replace" hidden>Keep my saved résumé</button>
+          <button class="primary" id="parse-btn">Read my résumé</button>
+        </div>
+      </div>
+
+      <div class="card" id="preview-card" hidden>
+        <h2>Check how we read it</h2>
+        <p class="hint">Fix anything that landed in the wrong section. Every later step uses this text, so it's worth a minute.
+          <span id="preview-words"></span></p>
+        <div id="preview-warnings"></div>
+        <div id="preview-sections"></div>
+        <button class="link" id="add-section" type="button">+ Add a section</button>
+
+        <h3 class="sub">Hidden from the AI</h3>
+        <p class="hint">These details are replaced with placeholders like [NAME] before anything is stored or sent to the AI. They stay in this browser and are put back when you preview and export.</p>
+        <ul id="pii-list" class="pii"></ul>
+        <form id="pii-form" class="inline">
+          <input type="text" id="pii-value" placeholder="Something else to hide, e.g. a nickname or street name" autocomplete="off" />
+          <button type="submit">Hide this</button>
+        </form>
+        <div id="preview-msg" class="msg" hidden></div>
+        <div class="actions spread">
+          <button id="preview-back">Back</button>
+          <button class="primary" id="confirm-resume">Confirm résumé</button>
+        </div>
+      </div>
+
+      <details class="card" id="consent-card">
+        <summary>Share my activity with my career office (optional)</summary>
+        <p class="hint">If you turn this on, your advisor can see which postings you analysed, the keywords you were missing, and how many flags you resolved, so they can help you. They can't open your résumé or cover letter. You can turn it off at any time.</p>
+        <label class="check"><input type="checkbox" id="consent-shared" /> Share my activity with my career office</label>
+        <div class="two">
+          <input type="text" id="consent-name" placeholder="Your name" autocomplete="name" />
+          <input type="text" id="consent-email" placeholder="School email" autocomplete="email" />
+        </div>
+        <div id="consent-msg" class="msg" hidden></div>
+        <div class="actions end"><button id="consent-save">Save sharing choice</button></div>
+      </details>
+    </section>
+
+    <!-- Step 2: job posting (A1) -->
+    <section class="panel" id="step-2" hidden>
+      <div class="card">
+        <h2>2. The job posting</h2>
+        <form id="url-form">
+          <input id="url" type="text" placeholder="https://company.com/careers/job-123" autocomplete="off" />
+          <button type="submit" id="fetch-btn">Get posting</button>
+        </form>
+        <div id="fetch-msg" class="msg" hidden></div>
+        <p class="hint">Or paste the description directly. Samples:
+          <button class="link sample" data-file="posting-finance-analyst">IB analyst</button> ·
+          <button class="link sample" data-file="posting-software-engineer">SWE new grad</button> ·
+          <button class="link sample" data-file="posting-no-distinction">Data analyst</button> ·
+          <button class="link sample" data-file="not-a-posting">Not a posting</button>
+        </p>
+        <label for="posting">Confirm the posting text <span id="posting-words" class="hint"></span></label>
+        <textarea id="posting" rows="14" placeholder="Job description text appears here. Check it before analyzing."></textarea>
+        <div class="actions spread">
+          <button id="back-to-1">Back</button>
+          <span id="confirm-note" class="hint"></span>
+          <button id="analyze-btn" class="primary" disabled>Find keywords</button>
+        </div>
+      </div>
+      <div class="card" id="office-jobs-card" hidden>
+        <h2>Jobs from your career office</h2>
+        <ul id="office-jobs" class="joblist"></ul>
+      </div>
+      <div class="card" id="recent-card" hidden>
+        <h2>Your recent postings</h2>
+        <ul id="recent" class="joblist"></ul>
+      </div>
+    </section>
+
+    <!-- Step 3: keywords (A2, A3) -->
+    <section class="panel" id="step-3" hidden>
+      <div class="results" id="results">
+        <div class="card empty" id="empty-state">
+          <h2>No keywords yet</h2>
+          <p>Add a job posting in step 2, then press <strong>Find keywords</strong>.</p>
+          <button id="empty-to-2" class="primary">Add a job posting</button>
+        </div>
+
+        <div class="card" id="progress" hidden>
+          <h2>Analyzing…</h2>
+          <ol id="steps" class="steps"></ol>
+          <p id="slow-msg" class="msg warn" hidden>This is taking longer than usual (over 15 seconds). You can keep waiting or cancel; your inputs are kept.</p>
+          <button id="cancel-btn">Cancel</button>
+        </div>
+
+        <div class="card msg error" id="unavailable" hidden></div>
+
+        <div id="output" hidden>
+          <div class="card summary" id="summary"></div>
+          <div class="card" id="required-card"><h2>Required</h2><ul id="required" class="kw-list"></ul></div>
+          <div class="card" id="preferred-card"><h2>Preferred</h2><ul id="preferred" class="kw-list"></ul></div>
+          <details class="card" id="dismissed-card">
+            <summary>Dismissed (<span id="dismissed-count">0</span>)</summary>
+            <ul id="dismissed" class="kw-list"></ul>
+          </details>
+          <div class="card" id="gap-card">
+            <h2>Job gap list</h2>
+            <p class="hint">Only add what you can truthfully claim. The next step rewords what you already have; it won't add these for you.</p>
+            <pre id="missing-list"></pre>
+            <button id="copy-missing">Copy missing list</button>
+            <button class="link report" data-area="keywords">Report a problem</button>
+          </div>
+        </div>
+
+        <div class="actions spread">
+          <button id="back-to-2">Back to posting</button>
+          <button id="start-over">Analyze another posting</button>
+          <button id="to-step-4" class="primary" hidden>Next: tailor my résumé</button>
+        </div>
+      </div>
+
+      <aside class="source card" id="source-panel" hidden>
+        <h2>Source in posting <button class="link" id="close-source">close</button></h2>
+        <p class="hint" id="source-note"></p>
+        <div id="source-text"></div>
+      </aside>
+    </section>
+
+    <!-- Step 4: generate the tailored draft (T1) -->
+    <section class="panel" id="step-4" hidden>
+      <div class="card" id="tailor-setup">
+        <h2>4. Tailor for <span id="tailor-role">this job</span></h2>
+        <div class="two cols">
+          <div><h3 class="sub">Your background</h3><div id="tailor-resume" class="hint"></div></div>
+          <div><h3 class="sub">Target job</h3><div id="tailor-job" class="hint"></div></div>
+        </div>
+        <div id="tailor-check" class="msg warn" hidden></div>
+        <p class="hint" id="privacy-note"></p>
+        <p class="hint">The AI rewords your own experience around the job's keywords. It is told never to add a skill, employer, date or number, and every line it changes is checked against your original before you see it.</p>
+        <div class="actions spread">
+          <button id="back-to-3">Back to keywords</button>
+          <button id="open-draft" hidden>Open my current draft</button>
+          <button id="generate-btn" class="primary">Generate Tailored Draft</button>
+        </div>
+      </div>
+      <div class="card" id="tailor-progress" hidden>
+        <h2 id="tailor-progress-title">Tailoring your application…</h2>
+        <div class="bar-track"><div class="bar-fill" id="tailor-bar"></div></div>
+        <ol id="tailor-steps" class="steps"></ol>
+        <p id="tailor-slow" class="msg warn" hidden>Still working, traffic is heavy. You can keep waiting or cancel; your inputs are kept.</p>
+        <button id="tailor-cancel">Cancel</button>
+      </div>
+      <div class="card msg error" id="tailor-unavailable" hidden></div>
+    </section>
+
+    <!-- Step 5: review and approve (R1) -->
+    <section class="panel wide" id="step-5" hidden>
+      <div class="review">
+        <div class="card doc-card">
+          <div class="doc-head">
+            <div class="tabs">
+              <button class="tab current" data-tab="resume">Tailored résumé</button>
+              <button class="tab" data-tab="cover">Cover letter</button>
+            </div>
+            <label class="check"><input type="checkbox" id="side-by-side" /> Show my original side by side</label>
+          </div>
+          <p class="hint" id="doc-hint">Highlighted words are what the AI changed. Check each change against your real experience.</p>
+          <div id="doc-notices"></div>
+          <div class="doc-grid" id="doc-grid">
+            <div class="doc original" id="doc-original" hidden></div>
+            <div class="doc" id="doc"></div>
+          </div>
+        </div>
+
+        <aside class="side">
+          <div class="card counter" id="counter"></div>
+          <div class="card" id="review-card"></div>
+          <div class="card" id="todo-card"><h2>Needs your review</h2><ul id="todo" class="todo"></ul></div>
+          <div class="card">
+            <h2>Draft</h2>
+            <div class="stack">
+              <button id="accept-all">Accept all unflagged edits</button>
+              <button id="regen-resume">Regenerate résumé</button>
+              <button id="regen-cover">Regenerate cover letter</button>
+              <button id="previous-draft">Previous draft</button>
+              <button id="save-version">Save a version</button>
+            </div>
+            <p class="hint" id="draft-lock-note" hidden>Regenerating and older drafts are paused while a reviewer has this draft. You can still edit any line by hand.</p>
+            <p class="hint" id="draft-note"></p>
+            <div id="draft-msg" class="msg" hidden></div>
+          </div>
+          <div class="card" id="feedback-card"><h2>Keywords</h2><div id="feedback"></div>
+            <button class="link report" data-area="draft">Report a problem</button></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Step 6: export -->
+    <section class="panel" id="step-6" hidden>
+      <div class="card">
+        <h2>6. Export</h2>
+        <p id="export-summary" class="hint"></p>
+        <h3 class="sub">Your contact details</h3>
+        <p class="hint">These were hidden from the AI. They are put back here, in your browser, and the files are built on your computer.</p>
+        <div id="pii-restore"></div>
+        <div class="export-grid">
+          <div>
+            <h3 class="sub">Résumé</h3>
+            <div class="stack row"><button class="primary" data-export="resume-pdf">Download PDF</button><button data-export="resume-docx">Download DOCX</button></div>
+          </div>
+          <div>
+            <h3 class="sub">Cover letter</h3>
+            <div class="stack row"><button class="primary" data-export="cover-pdf">Download PDF</button><button data-export="cover-docx">Download DOCX</button></div>
+            <p class="hint" id="cover-export-note"></p>
+          </div>
+        </div>
+        <details><summary>Preview the final text</summary><pre id="export-preview"></pre></details>
+        <div class="actions spread">
+          <button id="back-to-5">Back to review</button>
+          <button id="another-job">Tailor for another job</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Small dialogs -->
+  <div class="overlay" id="overlay" hidden><div class="card dialog" id="dialog" role="dialog" aria-modal="true"></div></div>
+
+  <footer><a href="/office">Career office sign-in</a></footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

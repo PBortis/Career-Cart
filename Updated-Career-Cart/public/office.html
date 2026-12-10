@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Career Cart · Career office</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>
+      <svg class="logo-cart" viewBox="0 0 240 200" aria-hidden="true">
+        <path d="M14 44 H46 L58 62" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+        <polygon points="52,60 214,60 196,132 72,132" fill="#9cc0ff" stroke="#ffffff" stroke-width="11" stroke-linejoin="round" />
+        <path d="M72 132 L80 156 H190" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="94" cy="176" r="13" fill="#ffffff" />
+        <circle cx="178" cy="176" r="13" fill="#ffffff" />
+      </svg>
+      Career Cart <span>Career office</span>
+    </h1>
+    <p>See how your students are using Career Cart so you can counsel them one by one, and list jobs for them from a company careers page.</p>
+  </header>
+
+  <div class="topnav" id="topnav" hidden>
+    <button class="tab current" data-view="students">Students</button>
+    <button class="tab" data-view="reviews">Résumé reviews<span class="rq-count" id="rq-badge" hidden>0</span></button>
+    <button class="tab" data-view="jobs">Jobs for students</button>
+    <button class="tab" data-view="reports">Reported problems</button>
+  </div>
+
+  <main>
+    <section class="panel gate" id="gate">
+      <form class="card" id="gate-form" style="display:block">
+        <h2>Career office sign-in</h2>
+        <p class="hint">Enter your office access code.</p>
+        <input type="text" id="code" autocomplete="off" placeholder="Access code" />
+        <div id="gate-msg" class="msg" hidden></div>
+        <div class="actions spread"><a href="/">Student side</a><button class="primary" type="submit">Open</button></div>
+      </form>
+    </section>
+
+    <div id="banner-wrap" class="panel" hidden><div id="banner" class="msg warn"></div></div>
+
+    <!-- C1: students -->
+    <section id="view-students" hidden>
+      <div class="office">
+        <aside>
+          <div class="card">
+            <h2>Students sharing activity</h2>
+            <ul class="list" id="student-list"></ul>
+            <details id="not-sharing-wrap"><summary>On your list, not sharing yet (<span id="not-sharing-count">0</span>)</summary><ul class="pii" id="not-sharing"></ul></details>
+          </div>
+          <div class="card">
+            <h2>Student list</h2>
+            <p class="hint">Upload or update your list as a CSV: name, email, program, grad year.</p>
+            <label class="drop" style="padding:14px"><input type="file" id="roster-file" accept=".csv,text/csv" hidden /><strong>Upload student list (CSV)</strong></label>
+            <button id="invite" class="link">Copy invite link for students</button>
+            <div id="roster-msg" class="msg" hidden></div>
+          </div>
+        </aside>
+        <div id="student-detail"></div>
+      </div>
+    </section>
+
+    <!-- Human review: requests students sent, newest work first -->
+    <section id="view-reviews" hidden>
+      <div class="office">
+        <aside>
+          <div class="card">
+            <h2>Review requests</h2>
+            <ul class="rq-list" id="rq-list"></ul>
+          </div>
+        </aside>
+        <div id="rq-detail"></div>
+      </div>
+    </section>
+
+    <!-- C5: jobs -->
+    <section class="panel" id="view-jobs" hidden>
+      <div class="card">
+        <h2>Add jobs from a company careers page</h2>
+        <form id="import-form">
+          <input type="text" id="import-url" placeholder="https://boards.greenhouse.io/company or a company careers page" autocomplete="off" />
+          <button type="submit" id="import-btn">Find jobs</button>
+        </form>
+        <p class="hint">Senior and management roles are left unticked. Nothing is shown to students until you list it.</p>
+        <div id="import-msg" class="msg" hidden></div>
+        <div id="import-results"></div>
+      </div>
+      <details class="card" id="manual-card">
+        <summary>Add a job by hand</summary>
+        <div class="two"><input type="text" id="m-title" placeholder="Job title" /><input type="text" id="m-company" placeholder="Company" /></div>
+        <input type="text" id="m-url" placeholder="Link to the posting (optional if you paste the description)" />
+        <label for="m-desc">Description (optional if you give a link)</label>
+        <textarea id="m-desc" rows="5" placeholder="Paste the job description"></textarea>
+        <div id="manual-msg" class="msg" hidden></div>
+        <div class="actions end"><button id="m-add">List this job for students</button></div>
+      </details>
+      <div class="card"><h2>Listed for students</h2><div id="listed"></div></div>
+    </section>
+
+    <section class="panel" id="view-reports" hidden>
+      <div class="card"><h2>Reported problems</h2><div id="reports"></div></div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay" hidden><div class="card dialog" id="dialog" role="dialog" aria-modal="true"></div></div>
+  <footer><a href="/">Student side</a></footer>
+  <script src="/office.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+Data Analyst, Marketing Insights (Entry Level)
+Brightway Consumer Brands, Remote (US)
+
+Brightway is looking for a Data Analyst to help our marketing team understand campaign performance across email, paid social and retail partners.
+
+In this role you will pull data from our Snowflake warehouse with SQL, build weekly dashboards in Tableau, run A/B test readouts, and present findings to brand managers. You'll clean and join datasets in Python (pandas) or R, and help define KPIs for new campaigns.
+
+The ideal candidate has a bachelor's degree in statistics, economics, mathematics or a similar quantitative field, about 0-2 years of analytics experience including internships, comfort with Excel pivot tables, and experience with Google Analytics. You are curious, detail-oriented and enjoy explaining numbers to non-technical audiences.
+
+We offer a fully remote team, flexible hours and a yearly home-office budget.

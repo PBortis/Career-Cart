@@ -1,0 +1,25 @@
+Software Engineer, New Grad (Backend)
+Lumen Health Technologies, Chicago, IL (Hybrid)
+
+Lumen builds scheduling and billing software used by 400+ outpatient clinics. Our backend team owns the APIs and data pipelines behind every appointment booked on the platform.
+
+What you'll work on
+- Design, build and test REST APIs in Go and TypeScript (Node.js)
+- Write and optimize PostgreSQL queries and schema migrations
+- Deploy services on AWS (ECS, Lambda, S3) using Terraform
+- Participate in code reviews and on-call rotation after onboarding
+
+You have
+- BS in Computer Science, Computer Engineering, or equivalent practical experience
+- Solid foundation in data structures, algorithms and object-oriented design
+- Experience with at least one of Go, Java, TypeScript, or Python
+- Familiarity with Git and SQL
+- Understanding of HTTP and RESTful API design
+
+Nice to have
+- Exposure to Docker and Kubernetes
+- Experience with CI/CD pipelines (GitHub Actions)
+- Coursework or projects involving distributed systems
+- Familiarity with HIPAA or healthcare data
+
+Benefits include unlimited PTO, a learning stipend and a commuter allowance. We're a friendly, fast-moving team that values ownership and clear communication.

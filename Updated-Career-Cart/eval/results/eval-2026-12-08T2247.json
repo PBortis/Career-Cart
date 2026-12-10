@@ -1,0 +1,50 @@
+{
+  "model": "gemini-3.5-flash",
+  "runsPerCase": 3,
+  "report": [
+    {
+      "case": "posting-finance-analyst",
+      "runs": 3,
+      "errors": 0,
+      "failures": [],
+      "keywords": 18,
+      "groundedPct": 100,
+      "ungrounded": [],
+      "stable": true,
+      "avgMs": 12751,
+      "pass": true
+    },
+    {
+      "case": "posting-software-engineer",
+      "runs": 3,
+      "errors": 0,
+      "failures": [],
+      "keywords": 19,
+      "groundedPct": 100,
+      "ungrounded": [],
+      "stable": true,
+      "avgMs": 11702,
+      "pass": true
+    },
+    {
+      "case": "posting-no-distinction",
+      "runs": 3,
+      "errors": 0,
+      "failures": [],
+      "keywords": 10,
+      "groundedPct": 100,
+      "ungrounded": [],
+      "stable": true,
+      "avgMs": 9426,
+      "pass": true
+    },
+    {
+      "case": "not-a-posting",
+      "runs": 3,
+      "errors": 0,
+      "failures": [],
+      "nonPostingHandled": true,
+      "pass": true
+    }
+  ]
+}
